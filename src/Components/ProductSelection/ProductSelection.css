@@ -1,0 +1,13 @@
+.products-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+
+  width: 100%;
+  max-width: none;
+  margin: 0;
+
+  padding: 2rem 24px;
+  box-sizing: border-box;
+}
+

@@ -1,0 +1,45 @@
+.header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 24px;
+  background: #222;         /* tu color actual del header */
+  color: #fff;
+}
+
+.header__brand { font-weight: 700; font-size: 24px; }
+
+.header__nav {
+  display: flex;
+  gap: 28px;
+  margin-left: 24px;
+  margin-right: auto;     
+}
+.header__nav a { color: #eaeaea; text-decoration: none; }
+
+.header__right {
+  display: flex;
+  align-items: center;
+  gap: 16px;                
+}
+
+.header__search {
+  width: 260px;
+  height: 36px;
+  border-radius: 6px;
+  border: 1px solid #666;
+  background: transparent;
+  color: #eaeaea;
+  padding: 0 12px;
+}
+
+
+@media (max-width: 768px) {
+  .header { flex-wrap: wrap; }
+  .header__nav { order: 3; width: 100%; justify-content: center; margin: 8px 0 0; }
+  .header__right { order: 2; margin-left: auto; }
+}
+
+
+
+

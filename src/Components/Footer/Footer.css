@@ -1,27 +1,33 @@
 .footer {
-  background-color: #222;
-  color: white;
-  padding: 2rem 1rem;
+  width: 100%;
+  background-color: var(--bg-card);
+  color: var(--text);
+  padding: 2.5rem 3rem;
+  overflow: hidden;
+  box-sizing: border-box;
 }
 
 .footer-content {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 3rem;
+  margin-bottom: 2rem;
 }
 
 .footer-section h3 {
-  margin-bottom: 0.5rem;
-  font-size: 1.1rem;
+  margin-bottom: 0.8rem;
+  font-size: 1.2rem;
 }
 
 .footer-section p,
 .footer-section a {
-  font-size: 0.9rem;
-  color: white;
-  margin: 0.2rem 0;
+  font-size: 0.95rem;
+  color: var(--text);
   text-decoration: none;
+}
+
+.footer-section a:hover {
+  text-decoration: underline;
 }
 
 .social-links {
@@ -31,14 +37,48 @@
 }
 
 .social-links li {
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.35rem;
+}
+
+.login-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  max-width: 280px;
+}
+
+.login-section input {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg-input);
+  color: var(--text);
+  box-sizing: border-box;
+}
+
+.login-section input::placeholder {
+  color: var(--text-secondary);
+}
+
+.login-section button {
+  padding: 0.7rem;
+  border-radius: 6px;
+  border: 1px solid var(--btn-border);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  cursor: pointer;
+  font-weight: 600;
+  transition: opacity 0.2s ease;
+}
+
+.login-section button:hover {
+  opacity: 0.85;
 }
 
 .footer-bottom {
   text-align: center;
-  margin-top: 2rem;
-  font-size: 0.8rem;
-  border-top: 1px solid #555;
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border);
   padding-top: 1rem;
 }
-

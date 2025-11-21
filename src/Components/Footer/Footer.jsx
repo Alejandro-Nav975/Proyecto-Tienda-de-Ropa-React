@@ -1,11 +1,12 @@
 import React from "react";
 import "./Footer.css";
+import LoginWidget from "../../features/Login";
 
 const Footer = () => {
   return (
     <footer className="footer">
       <div className="footer-content">
-        
+
         <div className="footer-section">
           <h3>Contacto</h3>
           <p>Email: <a href="mailto:info@mitienda.com">info@mitienda.com</a></p>
@@ -26,13 +27,21 @@ const Footer = () => {
           <p>Calle Principal, 123</p>
           <p>Ciudad, País</p>
         </div>
+        
+        <div className="footer-section login-section">
+          <h3>Acceso</h3>
+          <LoginWidget />
+        </div>
+
       </div>
 
       <div className="footer-bottom">
-        <small>&copy; 2023 MiTienda. Todos los derechos reservados.</small>
+        <small>© 2025 MiTienda. Todos los derechos reservados.</small>
       </div>
     </footer>
   );
 };
 
 export default Footer;
+
+

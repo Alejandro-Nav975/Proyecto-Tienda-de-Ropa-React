@@ -1,15 +1,16 @@
-import { ThemeProvider } from "../contexts/ThemeContext";
-import AuthProvider from "../features/AuthProvider";
 import CartProvider from "../features/CartProvider";
+import AuthProvider from "../features/AuthProvider";
+import ProductsProvider from "../features/ProductProvider";
 
 export default function AppProviders({ children }) {
   return (
-    <ThemeProvider>
-      <AuthProvider>
-        <CartProvider>
+    <AuthProvider>
+      <CartProvider>
+        <ProductsProvider>
           {children}
-        </CartProvider>
-      </AuthProvider>
-    </ThemeProvider>
+        </ProductsProvider>
+      </CartProvider>
+    </AuthProvider>
   );
 }
+

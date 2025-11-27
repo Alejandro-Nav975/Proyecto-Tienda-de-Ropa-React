@@ -52,5 +52,35 @@
 }
 
 
+.admin-actions {
+  top: 8px;
+  left: 8px;              
+  display: flex;
+  gap: 8px;               
+  z-index: 2;
+}
+
+.admin-btn {
+  background: #111;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.05s ease, opacity 0.2s ease;
+}
+
+.admin-btn:hover {
+  opacity: 0.9;
+}
+
+.admin-btn:active {
+  transform: scale(0.98);
+}
+
+
+
 
 

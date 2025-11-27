@@ -1,0 +1,87 @@
+
+.pm-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: grid;
+  place-items: center;
+  z-index: 1000;
+  padding: 20px; 
+}
+
+.pm-modal {
+  background: #fff;
+  width: min(900px, 92vw);
+  max-height: 90vh;              
+  border-radius: 24px;
+  padding: 28px 28px 18px;    
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+  overflow: hidden;             
+}
+
+.pm-modal h2 {
+  margin: 0 0 12px 0;
+  font-size: 36px;
+  font-weight: 800;
+}
+
+.pm-form {
+  display: grid;
+  gap: 16px;
+  overflow-y: auto;             
+  max-height: calc(90vh - 140px);
+  padding-right: 6px;            
+}
+
+.pm-form label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  color: #111;
+}
+
+.pm-form input,
+.pm-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #dcdcdc;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+.pm-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.pm-actions {
+  position: sticky;
+  bottom: 0;
+  background: #fff;
+  padding-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  border-top: 1px solid #eee;
+}
+
+.pm-btn {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pm-btn.cancel {
+  background: #f2f2f2;
+  color: #111;
+  border: 1px solid #ccc;
+  opacity: 1;           
+  pointer-events: auto; 
+}
+
+.pm-btn.ok {
+  background: #0d6efd;
+  color: #fff;
+}

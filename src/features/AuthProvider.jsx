@@ -10,7 +10,10 @@ export default function AuthProvider({ children }) {
   }, []);
 
   const login = (name, email) => {
-    const u = { name, email };
+    const role = email.includes("@admin") ? "admin" : "user";
+
+    const u = { name, email, role };
+
     setUser(u);
     localStorage.setItem("user", JSON.stringify(u));
   };
@@ -20,9 +23,22 @@ export default function AuthProvider({ children }) {
     localStorage.removeItem("user");
   };
 
+  const isAuthenticated = !!user;
+  const isAdmin = user?.role === "admin";
+
   return (
-    <AuthContext.Provider value={{ user, login, logout }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        login,
+        logout,
+        isAuthenticated,
+        isAdmin,
+        role: user?.role ?? "user",
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );
 }
+

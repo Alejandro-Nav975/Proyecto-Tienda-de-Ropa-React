@@ -3,7 +3,7 @@
   align-items: center;
   gap: 24px;
   padding: 12px 24px;
-  background: #222;         /* tu color actual del header */
+  background: #222;         
   color: #fff;
 }
 
@@ -13,7 +13,8 @@
   display: flex;
   gap: 28px;
   margin-left: 24px;
-  margin-right: auto;     
+  margin-right: auto;
+  position: relative;     
 }
 .header__nav a { color: #eaeaea; text-decoration: none; }
 
@@ -33,6 +34,51 @@
   padding: 0 12px;
 }
 
+.header__user {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  white-space: nowrap;
+  margin-left: 8px;
+  white-space: nowrap;
+}
+
+.header__logout {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.header__user span,
+.header__user p {
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+  margin: 0;
+}
+
+.header__user button {
+  background: #fff;
+  color: #111;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-weight: 700;
+  margin-left: 12px;
+  cursor: pointer;
+  line-height: 1;
+  transition: opacity .2s ease, transform .05s ease;
+}
+
+.header__user button:hover {
+  opacity: 0.9;
+}
+
+.header__user button:active {
+  transform: scale(0.98);
+}
 
 @media (max-width: 768px) {
   .header { flex-wrap: wrap; }

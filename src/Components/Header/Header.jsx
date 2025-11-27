@@ -20,10 +20,13 @@ export default function Header() {
         <Link to="/contacto">Contacto</Link>
 
         {isAuthenticated ? (
-          <UserGreeting />
-        ) : (
-          <Link to="/login">Login</Link>
-        )}
+        <div className="header__user">
+        <UserGreeting />
+        </div>
+      ) : (
+  <Link to="/login">Login</Link>
+)}
+
       </nav>
 
       <div className="header__right">

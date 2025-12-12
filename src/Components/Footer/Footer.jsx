@@ -1,6 +1,6 @@
 import React from "react";
 import "./Footer.css";
-import LoginWidget from "../../features/Login";
+import LoginWidget from "../../pages/Login";
 
 const Footer = () => {
   return (

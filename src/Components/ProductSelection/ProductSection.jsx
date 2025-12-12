@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import ProductCard from "../ProductCard/ProductCard";
 import "./ProductSelection.css";
 import useProducts from "../../features/UseProducts";
@@ -6,7 +6,13 @@ import useAuth from "../../features/useAuth";
 import ProductModal from "../ProductModal/ProductModal";
 
 function ProductsSection() {
-  const { products, loading, error, createProduct } = useProducts();
+  const { products, loading, error, createProduct, getProducts } = useProducts();
+
+  useEffect(() => {
+  getProducts();
+}, [getProducts]);
+
+
   const { isAdmin } = useAuth();
   const [openCreate, setOpenCreate] = useState(false);
 

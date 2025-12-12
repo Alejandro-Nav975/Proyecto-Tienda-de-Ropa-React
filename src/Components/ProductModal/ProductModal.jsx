@@ -48,7 +48,7 @@ export default function ProductModal({
       description: form.description.trim(),
       category: form.category.trim(),
       image: form.image.trim(),
-      rating: initialProduct?.rating ?? { rate: 0, count: 0 }, // mantenemos rating
+      rating: initialProduct?.rating ?? { rate: 0, count: 0 }, 
     };
 
     onSubmit(payload);

@@ -1,16 +1,19 @@
-import CartProvider from "../features/CartProvider";
+import { Provider } from "react-redux";
+import { store } from "../store/store";
+
 import AuthProvider from "../features/AuthProvider";
-import ProductsProvider from "../features/ProductProvider";
+import CartProvider from "../features/CartProvider";
 
 export default function AppProviders({ children }) {
   return (
-    <AuthProvider>
-      <CartProvider>
-        <ProductsProvider>
+    <Provider store={store}>
+      <AuthProvider>
+        <CartProvider>
           {children}
-        </ProductsProvider>
-      </CartProvider>
-    </AuthProvider>
+        </CartProvider>
+      </AuthProvider>
+    </Provider>
   );
 }
+
 

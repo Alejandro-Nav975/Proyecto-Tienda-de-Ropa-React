@@ -1,12 +1,13 @@
+
 import { createBrowserRouter } from "react-router-dom";
 
 import App from "../App";
 
-
 import ProductSection from "../Components/ProductSelection/ProductSection";
-
 import CartSummary from "../features/CartSummary";
-import LoginWidget from "../features/Login";
+import LoginPage from "../pages/Login";          
+import AddProduct from "../pages/AddProduct";   
+import EditProduct from "../pages/EditProduct"; 
 
 import ProtectedRoute from "./ProtectedRouteWrapper";
 
@@ -14,34 +15,52 @@ const router = createBrowserRouter([
   {
     path: "/",
     element: <App />,
-
     children: [
       {
         index: true,
-        element: <ProductSection />,
+        element: <ProductSection />
       },
       {
         path: "cart",
-        element: <CartSummary />,
+        element: <CartSummary />
       },
-       {
-         path: "tienda",
-         element: (
-           <ProtectedRoute>
-           <ProductSection />
-        </ProtectedRoute>
-       ),
-       },
-    ],
-  },
+      {
+        path: "tienda",
+        element: (
+          <ProtectedRoute>
+            <ProductSection />
+          </ProtectedRoute>
+        )
+      },
 
-  {
-    path: "/login",
-    element: <LoginWidget />,
-  },
+      {
+        path: "login",
+        element: <LoginPage />
+      },
+
+      {
+        path: "add-product",
+        element: (
+          <ProtectedRoute>
+            <AddProduct />
+          </ProtectedRoute>
+        )
+      },
+
+      {
+        path: "edit-product/:id",
+        element: (
+          <ProtectedRoute>
+            <EditProduct />
+          </ProtectedRoute>
+        )
+      }
+    ]
+  }
 ]);
 
 export default router;
+
 
 
 

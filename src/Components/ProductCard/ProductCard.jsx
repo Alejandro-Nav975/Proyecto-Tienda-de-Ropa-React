@@ -45,11 +45,10 @@ export default function ProductCard({ product }) {
    </div>
   )}
 
-
       <img src={product.image} alt={product.title} />
       <h3>{product.title}</h3>
       <p>{product.description}</p>
-      <p classNameName="price">{product.price} €</p>
+      <p className="price">{product.price} €</p>
 
       <button onClick={() => addToCart(product)}>
         Añadir al carrito

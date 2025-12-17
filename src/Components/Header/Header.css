@@ -7,6 +7,18 @@
   color: #fff;
 }
 
+.header__user span,
+.header__user p {
+  color: var(--header-text);
+  color: var(--text-color);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
 .header__brand { font-weight: 700; font-size: 24px; }
 
 .header__nav {

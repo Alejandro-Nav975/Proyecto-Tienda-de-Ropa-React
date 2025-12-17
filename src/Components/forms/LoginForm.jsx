@@ -1,6 +1,8 @@
 
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import "./LoginForm.css";
+
 
 export default function LoginForm({ onLogin }) {
   const [showPassword, setShowPassword] = useState(false);
@@ -159,3 +161,5 @@ export default function LoginForm({ onLogin }) {
     </form>
   );
 }
+
+

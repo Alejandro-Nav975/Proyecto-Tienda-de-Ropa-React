@@ -4,10 +4,11 @@ import { createBrowserRouter } from "react-router-dom";
 import App from "../App";
 
 import ProductSection from "../Components/ProductSelection/ProductSection";
-import CartSummary from "../features/CartSummary";
-import LoginPage from "../pages/Login";          
-import AddProduct from "../pages/AddProduct";   
-import EditProduct from "../pages/EditProduct"; 
+import ProductDetails from "../pages/ProductDetails";
+import CartSummary from "../features/cart/CartSummary";
+import LoginPage from "../pages/Login";
+import AddProduct from "../pages/AddProduct";
+import EditProduct from "../pages/EditProduct";
 
 import ProtectedRoute from "./ProtectedRouteWrapper";
 
@@ -20,10 +21,17 @@ const router = createBrowserRouter([
         index: true,
         element: <ProductSection />
       },
+
+      {
+        path: "products/:id",
+        element: <ProductDetails />
+      },
+
       {
         path: "cart",
         element: <CartSummary />
       },
+
       {
         path: "tienda",
         element: (
@@ -39,29 +47,23 @@ const router = createBrowserRouter([
       },
 
       {
-        path: "add-product",
-        element: (
-          <ProtectedRoute>
-            <AddProduct />
-          </ProtectedRoute>
-        )
-      },
-
-      {
-        path: "edit-product/:id",
-        element: (
-          <ProtectedRoute>
-            <EditProduct />
-          </ProtectedRoute>
-        )
-      }
+  path: "add-product",
+  element: (
+    <ProtectedRoute role="admin">
+      <AddProduct />
+    </ProtectedRoute>
+  )
+},
+{
+  path: "edit-product/:id",
+  element: (
+    <ProtectedRoute role="admin">
+      <EditProduct />
+    </ProtectedRoute>
+  )
+}
     ]
   }
 ]);
 
 export default router;
-
-
-
-
-

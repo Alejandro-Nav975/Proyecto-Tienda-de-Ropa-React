@@ -1,0 +1,72 @@
+
+form {
+  background-color: #ffffff;
+  border-radius: 6px;
+  padding: 2rem;
+  border: 1px solid #ddd;
+  box-shadow: none;
+}
+
+form h2 {
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: #111;
+}
+
+form label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #333;
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="password"] {
+  padding: 0.6rem 0.7rem;
+  border-radius: 4px;
+  border: 1px solid #bbb;
+  background-color: #fff;
+  font-size: 0.9rem;
+}
+
+form input:focus {
+  outline: none;
+  border-color: #000;
+}
+
+form p.text-red-500 {
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+  color: #c00;
+}
+
+form p.text-green-600 {
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+  color: #2e7d32;
+}
+
+form > div {
+  margin-bottom: 1.8rem;
+}
+
+form label {
+  display: block;
+  margin-bottom: 0.6rem;
+}
+
+form input {
+  margin-bottom: 0.4rem;
+}
+
+form h2 {
+  margin-bottom: 2.5rem;
+}
+
+form button[type="submit"] {
+  margin-top: 2.2rem;
+}
+
+

@@ -1,13 +1,13 @@
 import IconsList from "../IconList/IconsList";
 import { Link } from "react-router-dom";
-import useAuth from "../../features/useAuth";
+import { useAuth } from "../../features/auth/useAuth";
 import UserGreeting from "../../features/UserGreeting";
 import ThemeSwitcher from "../../features/ThemeSwitcher";
 
 import "./Header.css";
 
 export default function Header() {
-  const { isAuthenticated } = useAuth();
+  const { user } = useAuth();
 
   return (
     <header className="header">
@@ -15,18 +15,17 @@ export default function Header() {
 
       <nav className="header__nav">
         <Link to="/">Inicio</Link>
-        <Link to="/categorías">Categorías</Link>
+        <Link to="/categorias">Categorías</Link>
         <Link to="/tienda">Tienda</Link>
         <Link to="/contacto">Contacto</Link>
 
-        {isAuthenticated ? (
-        <div className="header__user">
-        <UserGreeting />
-        </div>
-      ) : (
-  <Link to="/login">Login</Link>
-)}
-
+        {user ? (
+          <div className="header__user">
+            <UserGreeting />
+          </div>
+        ) : (
+          <Link to="/login">Login</Link>
+        )}
       </nav>
 
       <div className="header__right">
@@ -41,3 +40,4 @@ export default function Header() {
     </header>
   );
 }
+

@@ -8,7 +8,7 @@ function App() {
     <>
       <Header />
       <Banner />
-
+      <main className="container"></main>
       <Outlet />
 
       <Footer />

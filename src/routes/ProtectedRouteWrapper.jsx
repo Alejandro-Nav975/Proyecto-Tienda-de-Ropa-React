@@ -1,10 +1,17 @@
 import { Navigate } from "react-router-dom";
-import useAuth from "../features/useAuth";
+import {useAuth} from "../features/auth/useAuth";
 
-export default function ProtectedRoute({ children }) {
-  const { isAuthenticated } = useAuth();
+export default function ProtectedRoute({ children, role }) {
+  const { user } = useAuth();
 
-  if (!isAuthenticated) return <Navigate to="/login" replace />;
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
+
+  if (role && user.role !== role) {
+    return <Navigate to="/" replace />;
+  }
+
   return children;
 }
 

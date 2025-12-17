@@ -1,20 +1,20 @@
 import React, { useState, useEffect } from "react";
 import ProductCard from "../ProductCard/ProductCard";
 import "./ProductSelection.css";
+
 import useProducts from "../../features/UseProducts";
-import useAuth from "../../features/useAuth";
+import {useAuth} from "../../features/auth/useAuth";
 import ProductModal from "../ProductModal/ProductModal";
 
 function ProductsSection() {
   const { products, loading, error, createProduct, getProducts } = useProducts();
+  const { isAdmin } = useAuth();
+
+  const [openCreate, setOpenCreate] = useState(false);
 
   useEffect(() => {
-  getProducts();
-}, [getProducts]);
-
-
-  const { isAdmin } = useAuth();
-  const [openCreate, setOpenCreate] = useState(false);
+    getProducts();
+  }, [getProducts]);
 
   const handleCreate = async (payload) => {
     await createProduct(payload);
@@ -22,19 +22,11 @@ function ProductsSection() {
   };
 
   if (loading) {
-    return (
-      <div className="products-section">
-        <p>Cargando productos...</p>
-      </div>
-    );
+    return <p>Cargando productos...</p>;
   }
 
   if (error) {
-    return (
-      <div className="products-section">
-        <p style={{ color: "crimson" }}>{error}</p>
-      </div>
-    );
+    return <p style={{ color: "crimson" }}>{error}</p>;
   }
 
   return (
@@ -43,13 +35,16 @@ function ProductsSection() {
         {products.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}
-
-        {isAdmin && (
-          <button className="fab-add" onClick={() => setOpenCreate(true)}>
-            + Add New Product
-          </button>
-        )}
       </div>
+
+      {isAdmin && (
+        <button
+          className="fab-add"
+          onClick={() => setOpenCreate(true)}
+        >
+          + Add New Product
+        </button>
+      )}
 
       <ProductModal
         isOpen={openCreate}

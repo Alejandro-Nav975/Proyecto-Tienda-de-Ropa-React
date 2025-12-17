@@ -6,7 +6,8 @@ export default function ThemeSwitcher() {
   });
 
   useEffect(() => {
-    document.body.className = theme;
+    document.body.classList.toggle("dark", theme === "dark");
+    document.body.classList.toggle("light", theme === "light");
     localStorage.setItem("theme", theme);
   }, [theme]);
 

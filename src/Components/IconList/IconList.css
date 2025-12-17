@@ -1,4 +1,3 @@
-
 .user-icons {
   list-style: none;
   display: flex;
@@ -18,6 +17,30 @@
   height: 24px;
   filter: brightness(0) invert(1);
 }
+
+.cart-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 18px;
+  background: red;
+  color: white;
+}
+
 
 
 

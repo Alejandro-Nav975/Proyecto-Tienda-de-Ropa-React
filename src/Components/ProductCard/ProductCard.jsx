@@ -1,70 +1,86 @@
+import { Link } from "react-router-dom";
 import { useState } from "react";
-import useCart from "../../features/useCart";
-import useAuth from "../../features/useAuth";
-import useProducts from "../../features/UseProducts";
+
+import useCart from "../../features/cart/useCart";
+import { useAuth } from "../../features/auth/useAuth";
+import { useDispatch } from "react-redux";
+import { deleteProduct } from "../../store/productsSlice";
+
 import ProductModal from "../ProductModal/ProductModal";
 import "./ProductCard.css";
 
 export default function ProductCard({ product }) {
   const { addToCart } = useCart();
-  const { isAdmin } = useAuth();
-  const { updateProduct, deleteProduct } = useProducts();
+  const { user } = useAuth();
+  const dispatch = useDispatch();
 
   const [openEdit, setOpenEdit] = useState(false);
 
-  const handleEdit = async (payload) => {
-    await updateProduct(product.id, payload);
-    setOpenEdit(false);
-  };
-
-  const handleDelete = async () => {
+  const handleDelete = () => {
     const ok = confirm(`¿Eliminar "${product.title}"?`);
     if (!ok) return;
-    await deleteProduct(product.id);
+    dispatch(deleteProduct(product.id));
   };
 
   return (
     <div className="product-card">
-      {isAdmin && (
-  <div className="admin-actions">
-    <button
-      className="admin-btn edit"
-      onClick={() => setOpenEdit(true)}
-      type="button"
-    >
-      Editar
-    </button>
+      {user?.role === "admin" && (
+        <div className="admin-actions">
+          <button
+            type="button"
+            className="admin-btn"
+            onClick={() => setOpenEdit(true)}
+          >
+            Editar
+          </button>
 
-    <button
-      className="admin-btn delete"
-      onClick={handleDelete}
-      type="button"
-    >
-      Eliminar
-    </button>
-   </div>
-  )}
+          <button
+            type="button"
+            className="admin-btn"
+            onClick={handleDelete}
+          >
+            Eliminar
+          </button>
+        </div>
+      )}
 
-      <img src={product.image} alt={product.title} />
-      <h3>{product.title}</h3>
-      <p>{product.description}</p>
-      <p className="price">{product.price} €</p>
+      <Link
+        to={`/products/${product.id}`}
+        className="product-link"
+      >
+        <img
+          src={product.image}
+          alt={product.title}
+        />
+      </Link>
 
-      <button onClick={() => addToCart(product)}>
-        Añadir al carrito
-      </button>
+      <h3 className="product-title">{product.title}</h3>
 
-      <ProductModal
-        isOpen={openEdit}
-        onClose={() => setOpenEdit(false)}
-        onSubmit={handleEdit}
-        initialProduct={product}
-        mode="edit"
-      />
+      <p className="product-description">
+        {product.description}
+      </p>
+
+      <div className="product-footer">
+        <span className="product-price">
+          {product.price} €
+        </span>
+
+        <button
+          type="button"
+          onClick={() => addToCart(product)}
+        >
+          Añadir al carrito
+        </button>
+      </div>
+
+      {user?.role === "admin" && (
+        <ProductModal
+          isOpen={openEdit}
+          onClose={() => setOpenEdit(false)}
+          initialProduct={product}
+          mode="edit"
+        />
+      )}
     </div>
   );
 }
-
-
-
-

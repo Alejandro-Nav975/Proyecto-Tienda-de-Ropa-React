@@ -1,3 +1,4 @@
+
 #root {
   max-width: 1280px;
   margin: 0 auto;
@@ -9,12 +10,22 @@ body {
   margin: 0;
   padding: 0;
   width: 100vw;
-  body.light {
-  font-family: system-ui, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
-
   overflow-x: hidden;
 }
+
+body.light header {
+  background-color: #e6e6e6;
+  color: #111;
+}
+
+body.light header a {
+  color: #111;
+}
+
+body.light .user-icons img {
+  filter: none; 
+}
+
 
 main {
   width: 100%;
@@ -125,7 +136,6 @@ body.light * {
 }
 
 button {
-  font-family: inherit;
   background-color: #000;
   color: white;
   padding: 0.5rem 1rem;
@@ -143,5 +153,32 @@ body.light button {
   color: #fff;
 }
 
+body.dark button {
+  background-color: #000;
+  color: #fff;
+  border: 2px solid #fff;
+}
+
+body.dark button:hover {
+  background-color: #fff;
+  color: #000; 
+}
+body.light button {
+  background-color: #000;
+  color: #fff;
+  border: 2px solid #000;
+  transition: 
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+body.light button:hover {
+  background-color: #fff;
+  color: #000;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
 
 

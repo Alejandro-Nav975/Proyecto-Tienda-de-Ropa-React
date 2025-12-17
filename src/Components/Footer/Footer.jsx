@@ -1,8 +1,12 @@
 import React from "react";
 import "./Footer.css";
-import LoginWidget from "../../pages/Login";
+import { Link } from "react-router-dom";
+import { useAuth } from "../../features/auth/useAuth";
+import Logout from "../../features/Logout";
 
 const Footer = () => {
+  const { user } = useAuth();
+
   return (
     <footer className="footer">
       <div className="footer-content">
@@ -16,9 +20,9 @@ const Footer = () => {
         <div className="footer-section">
           <h3>Redes Sociales</h3>
           <ul className="social-links">
-            <li><a href="#" aria-label="Facebook">Facebook</a></li>
-            <li><a href="#" aria-label="Twitter">Twitter</a></li>
-            <li><a href="#" aria-label="Instagram">Instagram</a></li>
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">Twitter</a></li>
+            <li><a href="#">Instagram</a></li>
           </ul>
         </div>
 
@@ -27,10 +31,24 @@ const Footer = () => {
           <p>Calle Principal, 123</p>
           <p>Ciudad, País</p>
         </div>
-        
+
         <div className="footer-section login-section">
           <h3>Acceso</h3>
-          <LoginWidget />
+
+          {!user && (
+            <p>
+              <Link to="/login">Iniciar sesión</Link>
+            </p>
+          )}
+
+          {user && (
+            <>
+              <p>
+                Ya has iniciado sesión como <strong>{user.name}</strong>
+              </p>
+              <Logout />
+            </>
+          )}
         </div>
 
       </div>
@@ -43,5 +61,6 @@ const Footer = () => {
 };
 
 export default Footer;
+
 
 

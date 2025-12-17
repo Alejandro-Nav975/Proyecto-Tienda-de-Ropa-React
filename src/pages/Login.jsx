@@ -1,23 +1,33 @@
 
+import { useAuth } from "../features/auth/useAuth";
+import { useNavigate } from "react-router-dom";
 import LoginForm from "../Components/forms/LoginForm";
-import useAuth from "../features/useAuth";
+import Modal from "../Components/Modal";
+import "./Login.css";
 
-export default function LoginPage() {
-  const { login, user } = useAuth();
+export default function Login() {
+  const { login } = useAuth();
+  const navigate = useNavigate();
 
-  if (user) {
-    return (
-      <div className="p-6 text-center">
-        <p className="text-lg">
-          Ya has iniciado sesión como <strong>{user.name}</strong>
-        </p>
-      </div>
-    );
-  }
+  const handleLogin = (nombre, email) => {
+    login({
+      name: nombre,
+      email,
+      role: "admin"
+    });
+
+    navigate("/");
+  };
+
+  const handleClose = () => {
+    navigate("/");
+  };
 
   return (
-    <div className="p-6">
-      <LoginForm onLogin={login} />
+    <div className="login-page">
+      <Modal onClose={handleClose}>
+        <LoginForm onLogin={handleLogin} />
+      </Modal>
     </div>
   );
 }

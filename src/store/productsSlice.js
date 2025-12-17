@@ -49,6 +49,7 @@ export const updateProduct = createAsyncThunk(
   }
 );
 
+
 export const deleteProduct = createAsyncThunk(
   "products/deleteProduct",
   async (id, { rejectWithValue }) => {

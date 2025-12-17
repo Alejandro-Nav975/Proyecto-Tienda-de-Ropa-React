@@ -1,5 +1,5 @@
 import React from "react";
-import useAuth from "../features/useAuth";
+import { useAuth } from "./auth/useAuth";
 
 
 export default function UserGreeting() {

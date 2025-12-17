@@ -1,4 +1,4 @@
-import useAuth from "../../features/useAuth";
+import { useAuth } from "../../features/auth/useAuth";
 import "./Banner.css";
 
 export default function Banner() {
@@ -6,12 +6,9 @@ export default function Banner() {
 
   return (
     <div className="banner">
-      {user ? (
-        <p>¡{user.name}, aprovéchate de tu 20% de descuento!</p>
-      ) : (
-        <p>Crea una cuenta para disfrutar de nuestros descuentos.</p>
-      )}
+      <p>
+        Bienvenido{user ? `, ${user.name}` : ""}
+      </p>
     </div>
   );
 }
-
